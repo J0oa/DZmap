@@ -1,0 +1,139 @@
+
+body {
+    background-color: #181B19;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #222723;
+    display: flex;
+    align-items: center;
+}
+
+li a {
+    display: block;
+    color: #E5E8E2;
+    padding: 14px 18px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+li a:hover {
+    background-color: #303831;
+    color: #A4B09A;
+}
+
+
+select {
+    margin-left: auto;
+    margin-right: 12px;
+    padding: 8px 12px;
+    background-color: #303831;
+    color: #E5E8E2;
+    border: 1px solid #454D45;
+    border-radius: 5px;
+}
+
+.map-container {
+    width: 90%;
+    height: 600px;
+    margin: 30px auto;
+    background-color: #222723;
+    border: 1px solid #303831;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-container h2 {
+    color: #A4B09A;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.news .map-container,
+.contact .map-container,
+.about .map-container {
+    display: none;
+}
+
+
+.home .map-container {
+    display: flex;
+}
+
+
+.content {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    color: #D6D6D6;
+}
+
+.content h1 {
+    color: #FFFFFF;
+    margin-bottom: 25px;
+}
+
+.content h2 {
+    color: #A4B09A;
+}
+
+.content p {
+    line-height: 1.7;
+}
+
+
+.news-card {
+    background-color: #222923;
+    border: 1px solid #343D35;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.news-card h2 {
+    color: #A4B09A;
+}
+
+.news-card p {
+    color: #D6D6D6;
+}
+
+
+.map-container {
+    width: 90%;
+    height: 600px;
+    margin: 30px auto;
+    background-color: #222723;
+    border: 1px solid #303831;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    position: relative;
+}
+
+.map-container h2 {
+    color: #A4B09A;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+
+#map {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background-color: #222723;
+}

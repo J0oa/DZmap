@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayZMap</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body class="home">
+
+    
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="News.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About</a></li>
+
+        <select id="mapSelect">
+            <option value="">Choose a map</option>
+            <option value="chernarus_2048.png">Chernarus</option>
+            <option value="livonia_2048.png">Livonia</option>
+            <option value="nasdara_2048.png">Nasdara</option>
+            <option value="sakhal_2048.png">Sakhal</option>
+        </select>
+    </ul>
+
+
+
+  
+    <div class="map-container">
+
+        <h2 id="mapMessage">Choose a map to get started</h2>
+
+        <div id="map"></div>
+
+    </div>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    
+    <script>
+
+      
+const map = L.map('map', {
+    crs: L.CRS.Simple,
+    minZoom: -2,
+    maxZoom: 3,
+    zoomControl: true
+});
+
+let currentMap = null;
+
+const mapSelect = document.getElementById('mapSelect');
+
+mapSelect.addEventListener('change', function () {
+
+    const selectedMap = this.value;
+
+    if (!selectedMap) return;
+
+    if (currentMap) {
+        map.removeLayer(currentMap);
+    }
+
+    const image = new Image();
+
+    image.onload = function () {
+
+        const width = image.naturalWidth;
+        const height = image.naturalHeight;
+
+        const bounds = [[0, 0], [height, width]];
+
+        currentMap = L.imageOverlay(
+            'Maps/' + selectedMap,
+            bounds
+        ).addTo(map);
+
+        map.fitBounds(bounds);
+
+        document.getElementById('mapMessage').style.display = 'none';
+    };
+
+    image.onerror = function () {
+        alert('Could not load map: Maps/' + selectedMap);
+    };
+
+    image.src = 'Maps/' + selectedMap;
+
+});
+
+
+    </script>
+
+</body>
+</html>
